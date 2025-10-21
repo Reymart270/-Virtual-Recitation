@@ -1,0 +1,34 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Recitation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Virtual Recitation</h1>
+    <button id="raiseHandBtn">Raise Hand</button>
+    <div id="messages"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const messages = document.getElementById('messages');
+    const raiseHandBtn = document.getElementById('raiseHandBtn');
+
+    socket.on('message', (msg) => {
+      const p = document.createElement('p');
+      p.textContent = msg;
+      messages.appendChild(p);
+    });
+
+    raiseHandBtn.addEventListener('click', () => {
+      socket.emit('raise_hand');
+    });
+  </script>
+</body>
+</html>
